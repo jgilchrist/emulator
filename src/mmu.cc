@@ -12,11 +12,7 @@
 MMU::MMU(Gameboy& inGb, Options& inOptions) :
     gb(inGb),
     options(inOptions)
-{
-    work_ram = std::vector<u8>(0x8000);
-    oam_ram = std::vector<u8>(0xA0);
-    high_ram = std::vector<u8>(0x80);
-}
+{}
 
 auto MMU::read(const Address& address) const -> u8 {
     if (address.in_range(0x0, 0x7FFF)) {

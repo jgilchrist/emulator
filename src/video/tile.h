@@ -29,7 +29,8 @@ public:
 
 private:
     static auto pixel_index(uint x, uint y) -> uint;
-    static auto get_pixel_line(u8 byte1, u8 byte2) -> std::vector<u8>;
+    static auto get_pixel_line(u8 byte1, u8 byte2)
+        -> std::array<u8, TILE_WIDTH_PX>;
 
     std::array<GBColor, TILE_HEIGHT_PX * 2 * TILE_WIDTH_PX> buffer;
 };

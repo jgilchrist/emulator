@@ -13,9 +13,7 @@ Video::Video(Gameboy& inGb, Options& inOptions) :
     gb(inGb),
     buffer(GAMEBOY_WIDTH, GAMEBOY_HEIGHT),
     background_map(BG_MAP_SIZE, BG_MAP_SIZE)
-{
-    video_ram = std::vector<u8>(0x4000);
-}
+{}
 
 u8 Video::read(const Address& address) {
     return video_ram.at(address.value());

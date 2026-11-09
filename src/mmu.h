@@ -4,8 +4,7 @@
 #include "options.h"
 #include "cartridge/cartridge.h"
 
-#include <vector>
-#include <memory>
+#include <array>
 
 class Gameboy;
 
@@ -30,9 +29,9 @@ private:
     Gameboy& gb;
     Options& options;
 
-    std::vector<u8> work_ram;
-    std::vector<u8> oam_ram;
-    std::vector<u8> high_ram;
+    std::array<u8, 0x8000> work_ram{};
+    std::array<u8, 0xA0> oam_ram{};
+    std::array<u8, 0x80> high_ram{};
 
     ByteRegister disable_boot_rom_switch;
 

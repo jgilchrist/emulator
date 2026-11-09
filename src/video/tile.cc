@@ -21,7 +21,7 @@ Tile::Tile(Address& tile_address, MMU& mmu, uint size_multiplier) {
         u8 pixels_1 = mmu.read(line_start);
         u8 pixels_2 = mmu.read(line_start + 1);
 
-        std::vector<u8> pixel_line = get_pixel_line(pixels_1, pixels_2);
+        std::array<u8, TILE_WIDTH_PX> pixel_line = get_pixel_line(pixels_1, pixels_2);
 
         for (uint x = 0; x < TILE_WIDTH_PX; x++) {
             buffer[pixel_index(x, tile_line)] = get_color(pixel_line[x]);
@@ -31,13 +31,13 @@ Tile::Tile(Address& tile_address, MMU& mmu, uint size_multiplier) {
 
 auto Tile::get_pixel(uint x, uint y) const -> GBColor { return buffer[pixel_index(x, y)]; }
 
-auto Tile::get_pixel_line(u8 byte1, u8 byte2) -> std::vector<u8> {
+auto Tile::get_pixel_line(u8 byte1, u8 byte2) -> std::array<u8, TILE_WIDTH_PX> {
     using bitwise::bit_value;
 
-    std::vector<u8> pixel_line;
-    for (u8 i = 0; i < 8; i++) {
+    std::array<u8, TILE_WIDTH_PX> pixel_line{};
+    for (u8 i = 0; i < TILE_WIDTH_PX; i++) {
         u8 color_value = static_cast<u8>((bit_value(byte2, 7-i) << 1) | bit_value(byte1, 7-i));
-        pixel_line.push_back(color_value);
+        pixel_line[i] = color_value;
     }
 
     return pixel_line;

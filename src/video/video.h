@@ -8,6 +8,7 @@
 #include "../definitions.h"
 #include "../options.h"
 
+#include <array>
 #include <vector>
 #include <memory>
 #include <functional>
@@ -99,7 +100,7 @@ private:
     FrameBuffer buffer;
     FrameBuffer background_map;
 
-    std::vector<u8> video_ram;
+    std::array<u8, 0x4000> video_ram{};
 
     VideoMode current_mode = VideoMode::ACCESS_OAM;
     uint cycle_counter = 0;
